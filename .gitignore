@@ -4,4 +4,10 @@ dist/
 frontend/dist/
 .env
 frontend/.env
+prisma/dev.db
+prisma/dev.db-journal
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
 .DS_Store
