@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("CUSTOMER") // "CUSTOMER" atau "SUPERADMIN"
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Outlet {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  isOpen    Boolean  @default(true)
+  orders    Order[]
+}
+
+model LaundryService {
+  id           String   @id @default(uuid())
+  name         String   // misal: "Cuci Komplit Express 6 Jam"
+  pricePerUnit Int      // harga per kg atau per item
+  unit         String   // "KG" atau "PCS"
+  orders       Order[]
+}
+
+model Order {
+  id             String         @id @default(uuid())
+  orderCode      String         @unique // misal: "LND-20261125-001"
+  userId         String
+  user           User           @relation(fields: [userId], references: [id])
+  outletId       String
+  outlet         Outlet         @relation(fields: [outletId], references: [id])
+  serviceId      String
+  service        LaundryService @relation(fields: [serviceId], references: [id])
+  fulfillment    String         // "PICKUP_DELIVERY" atau "SELF_DROPOFF" (ala KopKen)
+  quantity       Float
+  promoCode      String?
+  discountAmount Int            @default(0)
+  totalAmount    Int
+  status         String         @default("WAITING_PAYMENT")
+  // Alur status: WAITING_PAYMENT -> CONFIRMED -> PICKED_UP -> WASHING -> READY -> COMPLETED / CANCELLED
+  payment        Payment?
+  createdAt      DateTime       @default(now())
+}
+
+model Payment {
+  id             String    @id @default(uuid())
+  orderId        String    @unique
+  order          Order     @relation(fields: [orderId], references: [id])
+  method         String    // "QRIS", "VA_BCA", "VA_MANDIRI", "EWALLET"
+  paymentCode    String    @unique
+  amount         Int
+  status         String    @default("PENDING") // "PENDING", "PAID", "FAILED", "EXPIRED"
+  idempotencyKey String?   @unique
+  expiresAt      DateTime
+  paidAt         DateTime?
+  createdAt      DateTime  @default(now())
+}
