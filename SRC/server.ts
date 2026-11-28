@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes";
@@ -15,7 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/health", (_req, res) => {
-  res.json({ status: "OK", service: "FFLaundry KopKen + Payment Gateway API" });
+  res.json({ status: "OK", service: "FFLaundry Payment Gateway API" });
 });
 
 app.use("/api/auth", authRoutes);

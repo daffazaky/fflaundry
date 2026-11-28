@@ -1,4 +1,4 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import { prisma } from "../prisma";
 import { AuthRequest, requireAuth } from "../middlewares/auth";
 
@@ -18,7 +18,7 @@ router.get("/catalog", requireAuth, async (_req, res) => {
   }
 });
 
-// Buat pesanan ala KopKen (pilih outlet, layanan, mode pickup/dropoff, quantity, & promo opsional)
+// Buat pesanan FFLaundry (pilih outlet, layanan, mode pickup/dropoff, quantity, & promo opsional)
 router.post("/", requireAuth, async (req: AuthRequest, res) => {
   try {
     const { outletId, serviceId, fulfillment, quantity, promoCode } = req.body;

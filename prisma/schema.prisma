@@ -1,4 +1,4 @@
-generator client {
+﻿generator client {
   provider = "prisma-client-js"
 }
 
@@ -42,7 +42,7 @@ model Order {
   outlet         Outlet         @relation(fields: [outletId], references: [id])
   serviceId      String
   service        LaundryService @relation(fields: [serviceId], references: [id])
-  fulfillment    String         // "PICKUP_DELIVERY" atau "SELF_DROPOFF" (ala KopKen)
+  fulfillment    String         // "PICKUP_DELIVERY" atau "SELF_DROPOFF"
   quantity       Float
   promoCode      String?
   discountAmount Int            @default(0)

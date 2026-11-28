@@ -1,4 +1,4 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { prisma } from "../prisma";
@@ -94,8 +94,8 @@ router.post("/seed", async (_req, res) => {
     if (outletCount === 0) {
       await prisma.outlet.createMany({
         data: [
-          { name: "FFLaundry KopKen Point - Sudirman", address: "Jl. Jend. Sudirman No. 12", isOpen: true },
-          { name: "FFLaundry KopKen Point - Kemang", address: "Jl. Kemang Raya No. 45", isOpen: true },
+          { name: "FFLaundry - Sudirman", address: "Jl. Jend. Sudirman No. 12", isOpen: true },
+          { name: "FFLaundry - Kemang", address: "Jl. Kemang Raya No. 45", isOpen: true },
         ],
       });
     }
